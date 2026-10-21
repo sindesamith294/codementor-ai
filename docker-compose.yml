@@ -1,0 +1,69 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: codementor-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: codementor_ai
+      MYSQL_USER: codementor
+      MYSQL_PASSWORD: codementor123
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+    networks:
+      - codementor-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./backend
+    container_name: codementor-backend
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/codementor_ai
+      SPRING_DATASOURCE_USERNAME: codementor
+      SPRING_DATASOURCE_PASSWORD: codementor123
+      ML_SERVICE_URL: http://ml-service:8000
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - codementor-network
+
+  ml-service:
+    build: ./ml-service
+    container_name: codementor-ml
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: mysql+pymysql://codementor:codementor123@mysql:3306/codementor_ai
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - codementor-network
+
+  frontend:
+    build: ./frontend
+    container_name: codementor-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    networks:
+      - codementor-network
+
+volumes:
+  mysql_data:
+
+networks:
+  codementor-network:
+    driver: bridge
