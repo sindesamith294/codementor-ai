@@ -10,9 +10,12 @@
 > **LeetCode + AI Coding Mentor + Machine Learning Recommender**
 > An intelligent practice platform for computer science students that identifies weak concepts, recommends tailored algorithmic questions via TF-IDF content-based filtering, and provides real-time AI code reviews with complexity and edge-case diagnostics.
 
+[Key Features](#key-features) • [System Architecture](#system-architecture) • [Database Schema](#database-schema) • [Quickstart](#quickstart-and-installation) • [Tech Stack](#tech-stack-summary) • [Structure](#repository-structure)
+
+
 ---
 
-## 🌟 Key Features
+## Key Features
 
 1. **Coding Problems & LeetCode Workspace**
    - Categorized by Topic (*Arrays, Strings, Linked Lists, Sorting, Dynamic Programming*) and Difficulty (*Easy, Medium, Hard*).
@@ -36,38 +39,36 @@
 
 ---
 
-## 🏗️ System Architecture
+## System Architecture
 
-```
-                    ┌────────────────────────┐
-                    │   React 18 Frontend    │
-                    │ (Vite + Monaco Editor) │
-                    └───────────┬────────────┘
-                                │ REST / JSON
-                                ▼
-                    ┌────────────────────────┐
-                    │ Spring Boot 3 Backend  │
-                    │  (Auth, Submissions,   │
-                    │   Problem Catalog)     │
-                    └───┬────────────────┬───┘
-                        │                │
-            Internal DB │                │ HTTP API
-                        ▼                ▼
-         ┌───────────────────┐    ┌─────────────────────────┐
-         │  MySQL 8 Database │    │ Python FastAPI ML Engine│
-         │  (7 Schema Tables)│    │ (TF-IDF + scikit-learn) │
-         └───────────────────┘    └─────────────────────────┘
-                                                 │
-                                                 ▼
-                                        ┌───────────────────┐
-                                        │  Judge0 Sandbox   │
-                                        │ (Code Execution)  │
-                                        └───────────────────┘
+```mermaid
+flowchart TD
+    subgraph ClientLayer["Client Layer"]
+        ReactUI["React 18 Frontend (Vite + Monaco Editor)"]
+    end
+
+    subgraph BackendLayer["Application Layer"]
+        SpringBoot["Spring Boot 3 Backend (Auth, Submissions, Catalog)"]
+    end
+
+    subgraph DataAndMLLayer["Data and ML Layer"]
+        MySQL[("MySQL 8 Database (7 Schema Tables)")]
+        FastAPI["Python FastAPI ML Engine (TF-IDF + scikit-learn)"]
+    end
+
+    subgraph ExecutionLayer["Code Sandbox"]
+        Judge0["Judge0 Sandbox (Code Execution)"]
+    end
+
+    ReactUI -->|"REST / JSON"| SpringBoot
+    SpringBoot -->|"JPA / SQL"| MySQL
+    SpringBoot -->|"HTTP API"| FastAPI
+    FastAPI -->|"Submit Code"| Judge0
 ```
 
 ---
 
-## 📊 Database Schema (7 Tables)
+## Database Schema
 
 1. `users`: Authentication, profile data, practice streaks.
 2. `topics`: Data structures and algorithmic concepts (Arrays, Trees, DP, etc.).
@@ -79,7 +80,7 @@
 
 ---
 
-## 🚀 Quickstart & Installation
+## Quickstart and Installation
 
 ### Option 1: Docker Compose (All-in-one)
 ```bash
@@ -121,7 +122,7 @@ npm run dev
 
 ---
 
-## 👨‍💻 Tech Stack Summary
+## Tech Stack Summary
 
 - **Frontend**: React 18, Vite, Lucide Icons, Vanilla CSS Design System.
 - **Backend**: Java 17, Spring Boot 3.2, Spring Data JPA, Spring Security, JJWT.
@@ -130,7 +131,7 @@ npm run dev
 - **Execution**: Judge0 API sandboxed compiler integration.
 ---
 
-## 📁 Repository Structure
+## Repository Structure
 
 ``text
 codementor-ai/
@@ -146,12 +147,12 @@ codementor-ai/
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
 Contributions are welcome! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
 ---
 
-## 📄 License
+## License
 
 This project is licensed under the [MIT License](LICENSE).
