@@ -5,6 +5,7 @@
 [![MySQL](https://img.shields.io/badge/Database-MySQL%208.0-4479a1.svg)](https://www.mysql.com/)
 [![FastAPI](https://img.shields.io/badge/ML%20Service-Python%20%2B%20scikit--learn-009688.svg)](https://fastapi.tiangolo.com/)
 [![Judge0](https://img.shields.io/badge/Code%20Execution-Judge0%20API-orange.svg)](https://judge0.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 > **LeetCode + AI Coding Mentor + Machine Learning Recommender**
 > An intelligent practice platform for computer science students that identifies weak concepts, recommends tailored algorithmic questions via TF-IDF content-based filtering, and provides real-time AI code reviews with complexity and edge-case diagnostics.
@@ -82,7 +83,8 @@
 
 ### Option 1: Docker Compose (All-in-one)
 ```bash
-docker-compose up --build
+cp .env.example .env
+docker compose up --build
 ```
 - Frontend: `http://localhost:3000`
 - Backend API: `http://localhost:8080`
@@ -126,3 +128,30 @@ npm run dev
 - **Database**: MySQL 8.0, Hibernate ORM.
 - **Machine Learning**: Python 3.10+, FastAPI, scikit-learn (TfidfVectorizer, LogisticRegression), NumPy, Pandas.
 - **Execution**: Judge0 API sandboxed compiler integration.
+---
+
+## 📁 Repository Structure
+
+``text
+codementor-ai/
+├── backend/            # Spring Boot 3 REST API, security, and submission service
+├── frontend/           # React 18 + Vite UI workspace
+├── ml-service/         # Python FastAPI ML recommender (TF-IDF + scikit-learn)
+├── database/           # MySQL schema & seed scripts
+├── docker-compose.yml  # Multi-service orchestration
+├── .env.example        # Environment variable template
+├── CONTRIBUTING.md     # Contribution guidelines
+└── LICENSE             # MIT License
+``
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+
+---
+
+## 📄 License
+
+This project is licensed under the [MIT License](LICENSE).
